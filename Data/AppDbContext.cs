@@ -21,6 +21,8 @@ namespace ApiGestaoProcessos.Data
 
         public DbSet<ProcessoEtapa> ProcessosEtapas { get; set; }
 
+        public DbSet<Usuario> Usuarios { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // Configuração do relacionamento muitos-para-muitos (N:N)
