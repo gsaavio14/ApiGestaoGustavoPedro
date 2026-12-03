@@ -1,170 +1,49 @@
-INSERT INTO clientes (id, nome)
+INSERT INTO autores (id_aut, nome_aut, nacionalidade_aut, ano_nascimento_aut, biografia_aut)
 VALUES
-    (1, 'Secretaria Municipal de Administração'),
-    (2, 'João da Silva'),
-    (3, 'Empresa Exemplo Ltda.');
+    (1, 'Machado de Assis', 'Brasileira', 1839, 'Escritor brasileiro, um dos fundadores da Academia Brasileira de Letras.'),
+    (2, 'Clarice Lispector', 'Brasileira', 1920, 'Escritora e jornalista, autora de romances e contos.'),
+    (3, 'George Orwell', 'Britânica', 1903, 'Escritor e jornalista britânico, conhecido por obras de crítica política.');
 
-INSERT INTO marcacoes (id_mar, nome_mar)
-VALUES
-    (1, 'Urgente'),
-    (2, 'Revisado'),
-    (3, 'Fiscal');
-
-INSERT INTO etapas (id_etapa, nome_etapa, descricao_etapa)
-VALUES
-    (1, 'Análise documental', 'Conferência dos documentos do processo.'),
-    (2, 'Parecer técnico', 'Avaliação técnica do pedido.'),
-    (3, 'Decisão', 'Registro da decisão administrativa.');
-
-INSERT INTO processos (
-    id_pro,
-    numero_pro,
-    data_pro,
-    interessado_pro,
-    assunto_pro,
-    descricao_pro,
-    situacao_pro,
+INSERT INTO livros (
+    id_liv,
+    titulo_liv,
+    isbn_liv,
+    editora_liv,
+    ano_publicacao_liv,
+    genero_liv,
+    quantidade_total_liv,
+    quantidade_disponivel_liv,
+    sinopse_liv,
     created_at,
-    id_cli_pro
+    id_aut_liv
 )
 VALUES
-    (
-        1,
-        '2026/000001',
-        '2026-10-27',
-        'João da Silva',
-        'Solicitação de licença',
-        'Solicitação de licença para atividade comercial.',
-        'Aberto',
-        '2026-10-27 08:00:00.000000',
-        2
-    ),
-    (
-        2,
-        '2026/000002',
-        '2026-10-28',
-        'Empresa Exemplo Ltda.',
-        'Renovação de autorização',
-        'Renovação de autorização de funcionamento.',
-        'Em análise',
-        '2026-10-28 09:30:00.000000',
-        3
-    ),
-    (
-        3,
-        '2026/000003',
-        '2026-10-29',
-        'Secretaria Municipal de Administração',
-        'Revisão cadastral',
-        'Revisão dos dados cadastrais do órgão.',
-        'Concluído',
-        '2026-10-29 10:15:00.000000',
-        1
-    );
+    (1, 'Dom Casmurro', '9788500000011', 'Editora Exemplo', 1899, 'Romance', 3, 2,
+     'Bentinho conta a sua história e a dúvida sobre Capitu.', '2026-10-01 08:00:00.000000', 1),
+    (2, 'Memórias Póstumas de Brás Cubas', '9788500000028', 'Editora Exemplo', 1881, 'Romance', 2, 2,
+     'Um defunto autor narra a sua própria vida.', '2026-10-01 08:10:00.000000', 1),
+    (3, 'A Hora da Estrela', '9788500000035', 'Editora Exemplo', 1977, 'Romance', 2, 2,
+     'A história de Macabéa, uma jovem nordestina no Rio de Janeiro.', '2026-10-01 08:20:00.000000', 2),
+    (4, '1984', '9788500000042', 'Editora Exemplo', 1949, 'Ficção distópica', 4, 3,
+     'Um futuro onde o Estado vigia e controla todas as pessoas.', '2026-10-01 08:30:00.000000', 3);
 
-INSERT INTO processos_marcacoes (marcacao_id, processo_id)
+INSERT INTO leitores (id_lei, nome_lei, cpf_lei, email_lei, telefone_lei)
 VALUES
-    (1, 1),
-    (2, 1),
-    (3, 2),
-    (2, 3);
+    (1, 'Maria Souza', '52998224725', 'maria@email.com', '69991110001'),
+    (2, 'Carlos Pereira', '11144477735', 'carlos@email.com', '69991110002'),
+    (3, 'Ana Lima', '12345678909', 'ana@email.com', '69991110003');
 
-INSERT INTO processo_etapa (
-    processo_id,
-    etapa_id,
-    ordem,
-    data_inicio,
-    data_conclusao,
-    status,
-    observacao
+-- Os valores de quantidade_disponivel_liv dos livros já consideram os empréstimos em aberto abaixo
+INSERT INTO emprestimos (
+    id_emp,
+    id_lei_emp,
+    id_liv_emp,
+    data_emprestimo,
+    data_prevista_devolucao,
+    data_efetiva_devolucao,
+    valor_multa
 )
 VALUES
-    (
-        1,
-        1,
-        1,
-        '2026-10-27 09:00:00.000000',
-        '2026-10-28 15:00:00.000000',
-        'Concluída',
-        'Documentação conferida e aprovada.'
-    ),
-    (
-        1,
-        2,
-        2,
-        '2026-10-29 08:30:00.000000',
-        NULL,
-        'Em andamento',
-        'Parecer aguardando análise do responsável.'
-    ),
-    (
-        1,
-        3,
-        3,
-        NULL,
-        NULL,
-        'Pendente',
-        'Será iniciada após a conclusão do parecer técnico.'
-    ),
-    (
-        2,
-        1,
-        1,
-        '2026-10-28 10:00:00.000000',
-        NULL,
-        'Em andamento',
-        'Documentos recebidos para conferência.'
-    ),
-    (
-        3,
-        1,
-        1,
-        '2026-10-29 11:00:00.000000',
-        '2026-10-29 16:00:00.000000',
-        'Concluída',
-        'Cadastro conferido.'
-    ),
-    (
-        3,
-        2,
-        2,
-        '2026-10-30 09:00:00.000000',
-        '2026-10-30 14:00:00.000000',
-        'Concluída',
-        'Parecer emitido.'
-    ),
-    (
-        3,
-        3,
-        3,
-        '2026-10-31 09:00:00.000000',
-        '2026-10-31 10:00:00.000000',
-        'Concluída',
-        'Decisão registrada.'
-    );
-
-COMMIT;
-
--- Consultas de conferência.
-SELECT * FROM clientes ORDER BY id;
-SELECT * FROM marcacoes ORDER BY id_mar;
-SELECT * FROM etapas ORDER BY id_etapa;
-SELECT * FROM processos ORDER BY id_pro;
-SELECT * FROM processos_marcacoes ORDER BY processo_id, marcacao_id;
-SELECT * FROM processo_etapa ORDER BY processo_id, ordem;
-
--- Consulta detalhada do fluxo de cada processo.
-SELECT
-    p.id_pro,
-    p.numero_pro,
-    e.id_etapa,
-    e.nome_etapa,
-    pe.ordem,
-    pe.data_inicio,
-    pe.data_conclusao,
-    pe.status,
-    pe.observacao
-FROM processos p
-INNER JOIN processo_etapa pe ON pe.processo_id = p.id_pro
-INNER JOIN etapas e ON e.id_etapa = pe.etapa_id
-ORDER BY p.id_pro, pe.ordem;
+    (1, 1, 1, '2026-11-20 10:00:00.000000', '2026-12-04 10:00:00.000000', NULL, 0.00),
+    (2, 2, 4, '2026-11-10 14:00:00.000000', '2026-11-24 14:00:00.000000', NULL, 0.00),
+    (3, 1, 3, '2026-10-01 09:00:00.000000', '2026-10-15 09:00:00.000000', '2026-10-18 09:00:00.000000', 3.00);

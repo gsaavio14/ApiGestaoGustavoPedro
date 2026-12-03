@@ -1,53 +1,50 @@
-CREATE TABLE clientes (
-    id INT NOT NULL AUTO_INCREMENT,
-    nome LONGTEXT NOT NULL,
-    PRIMARY KEY (id)
+CREATE TABLE autores (
+    id_aut INT NOT NULL AUTO_INCREMENT,
+    nome_aut VARCHAR(200) NOT NULL,
+    nacionalidade_aut VARCHAR(100) NOT NULL,
+    ano_nascimento_aut INT NOT NULL,
+    biografia_aut LONGTEXT NULL,
+    PRIMARY KEY (id_aut)
 );
 
-CREATE TABLE marcacoes (
-    id_mar INT NOT NULL AUTO_INCREMENT,
-    nome_mar LONGTEXT NOT NULL,
-    PRIMARY KEY (id_mar)
-);
-
-CREATE TABLE etapas (
-    id_etapa INT NOT NULL AUTO_INCREMENT,
-    nome_etapa LONGTEXT NOT NULL,
-    descricao_etapa LONGTEXT NULL,
-    PRIMARY KEY (id_etapa)
-);
-
-CREATE TABLE processos (
-    id_pro INT NOT NULL AUTO_INCREMENT,
-    numero_pro LONGTEXT NOT NULL,
-    data_pro DATE NOT NULL,
-    interessado_pro LONGTEXT NOT NULL,
-    assunto_pro LONGTEXT NOT NULL,
-    descricao_pro LONGTEXT NULL,
-    situacao_pro LONGTEXT NOT NULL,
+CREATE TABLE livros (
+    id_liv INT NOT NULL AUTO_INCREMENT,
+    titulo_liv VARCHAR(200) NOT NULL,
+    isbn_liv VARCHAR(20) NOT NULL,
+    editora_liv VARCHAR(100) NOT NULL,
+    ano_publicacao_liv INT NOT NULL,
+    genero_liv VARCHAR(100) NOT NULL,
+    quantidade_total_liv INT NOT NULL,
+    quantidade_disponivel_liv INT NOT NULL,
+    sinopse_liv LONGTEXT NULL,
     created_at DATETIME(6) NOT NULL,
-    id_cli_pro INT NULL,
-    PRIMARY KEY (id_pro),
-    FOREIGN KEY (id_cli_pro) REFERENCES clientes (id)
+    id_aut_liv INT NULL,
+    PRIMARY KEY (id_liv),
+    UNIQUE (isbn_liv),
+    FOREIGN KEY (id_aut_liv) REFERENCES autores (id_aut) ON DELETE SET NULL
 );
 
-CREATE TABLE processos_marcacoes (
-    marcacao_id INT NOT NULL,
-    processo_id INT NOT NULL,
-    PRIMARY KEY (marcacao_id, processo_id),
-    FOREIGN KEY (marcacao_id) REFERENCES marcacoes (id_mar) ON DELETE CASCADE,
-    FOREIGN KEY (processo_id) REFERENCES processos (id_pro) ON DELETE CASCADE
+CREATE TABLE leitores (
+    id_lei INT NOT NULL AUTO_INCREMENT,
+    nome_lei VARCHAR(200) NOT NULL,
+    cpf_lei VARCHAR(11) NOT NULL,
+    email_lei VARCHAR(200) NOT NULL,
+    telefone_lei VARCHAR(11) NOT NULL,
+    PRIMARY KEY (id_lei),
+    UNIQUE (cpf_lei),
+    UNIQUE (email_lei),
+    UNIQUE (telefone_lei)
 );
 
-CREATE TABLE processo_etapa (
-    processo_id INT NOT NULL,
-    etapa_id INT NOT NULL,
-    ordem INT NOT NULL,
-    data_inicio DATETIME(6) NULL,
-    data_conclusao DATETIME(6) NULL,
-    status VARCHAR(30) NOT NULL,
-    observacao VARCHAR(1000) NULL,
-    PRIMARY KEY (processo_id, etapa_id),
-    FOREIGN KEY (processo_id) REFERENCES processos (id_pro) ON DELETE CASCADE,
-    FOREIGN KEY (etapa_id) REFERENCES etapas (id_etapa) ON DELETE CASCADE
+CREATE TABLE emprestimos (
+    id_emp INT NOT NULL AUTO_INCREMENT,
+    id_lei_emp INT NOT NULL,
+    id_liv_emp INT NOT NULL,
+    data_emprestimo DATETIME(6) NOT NULL,
+    data_prevista_devolucao DATETIME(6) NOT NULL,
+    data_efetiva_devolucao DATETIME(6) NULL,
+    valor_multa DECIMAL(10,2) NOT NULL DEFAULT 0,
+    PRIMARY KEY (id_emp),
+    FOREIGN KEY (id_lei_emp) REFERENCES leitores (id_lei) ON DELETE RESTRICT,
+    FOREIGN KEY (id_liv_emp) REFERENCES livros (id_liv) ON DELETE RESTRICT
 );

@@ -11,13 +11,13 @@ namespace ApiGestaoProcessos.Controllers
         [HttpGet()]
         public IActionResult Get()
         {
-            return Ok(new { status = "up", api = "ApiGestaoProcessos" });
+            return Ok(new { status = "up", api = "ApiBiblioteca" });
         }
 
         [HttpGet("down")]
         public IActionResult Get2()
         {
-            return Ok(new { status = "down", api = "ApiGestaoProcessos" });
+            return Ok(new { status = "down", api = "ApiBiblioteca" });
         }
     }
 }

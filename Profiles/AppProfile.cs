@@ -9,48 +9,47 @@ namespace ApiGestaoProcessos.Profiles
     {
         public AppProfile()
         {
-            CreateMap<ProcessoDto, Processo>()
+            CreateMap<AutorDto, Autor>();
+
+            CreateMap<Autor, AutorResponseDto>();
+
+            // Ano a.C. é guardado como número negativo.
+            // A quantidade disponível NÃO vem do DTO: quem controla é o service.
+            CreateMap<LivroDto, Livro>()
+                .ForMember(
+                    dest => dest.AnoPublicacao,
+                    opt => opt.MapFrom(src => src.Era == "AC" ? -src.AnoPublicacao : src.AnoPublicacao)
+                )
+                .ForMember(
+                    dest => dest.QuantidadeDisponivel,
+                    opt => opt.Ignore()
+                );
+
+            CreateMap<Livro, LivroResponseDto>()
+                .ForMember(
+                    dest => dest.AnoPublicacao,
+                    opt => opt.MapFrom(src => src.AnoPublicacao < 0 ? -src.AnoPublicacao : src.AnoPublicacao)
+                )
+                .ForMember(
+                    dest => dest.Era,
+                    opt => opt.MapFrom(src => src.AnoPublicacao < 0 ? "AC" : "DC")
+                )
+                .ForMember(
+                    dest => dest.Disponibilidade,
+                    opt => opt.MapFrom(src => src.QuantidadeDisponivel > 0 ? "Disponível" : "Indisponível")
+                );
+
+            CreateMap<LeitorDto, Leitor>();
+
+            CreateMap<Leitor, LeitorResponseDto>();
+
+            CreateMap<Emprestimo, EmprestimoResponseDto>()
                 .ForMember(
                     dest => dest.Situacao,
-                    opt => opt.MapFrom(src => "Aberto")
-                );
-
-            CreateMap<ProcessoUpdateDto, Processo>();
-
-            CreateMap<ClienteDto, Cliente>();
-
-            CreateMap<Cliente, ClienteResponseDto>();
-
-            CreateMap<MarcacaoDto, Marcacao>();
-
-            CreateMap<Marcacao, MarcacaoResponseDto>();
-
-            CreateMap<Processo, ProcessoResponseDto>()
-                .ForMember(
-                    dest => dest.Etapas,
-                    opt => opt.MapFrom(src => src.ProcessosEtapas.OrderBy(x => x.Ordem))
-                );
-
-            CreateMap<Etapa, EtapaResponseDto>();
-
-            CreateMap<ProcessoEtapa, ProcessoEtapaResponseDto>()
-                .ForMember(
-                    dest => dest.Nome,
-                    opt => opt.MapFrom(src => src.Etapa.Nome)
-                );
-
-            CreateMap<ProcessoEtapaDto, ProcessoEtapa>()
-                .ForMember(
-                    dest => dest.ProcessoId,
-                    opt => opt.Ignore()
-                )
-                .ForMember(
-                    dest => dest.Processo,
-                    opt => opt.Ignore()
-                )
-                .ForMember(
-                    dest => dest.Etapa,
-                    opt => opt.Ignore()
+                    opt => opt.MapFrom(src =>
+                        src.DataEfetivaDevolucao != null
+                            ? "Devolvido"
+                            : (src.DataPrevistaDevolucao < DateTime.Now ? "Atrasado" : "Em andamento"))
                 );
         }
     }

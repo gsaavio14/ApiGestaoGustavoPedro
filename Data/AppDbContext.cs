@@ -11,58 +11,38 @@ namespace ApiGestaoProcessos.Data
 
         }
 
-        public DbSet<Processo> Processos { get; set; }
+        public DbSet<Autor> Autores { get; set; }
 
-        public DbSet<Cliente> Clientes { get; set; }
+        public DbSet<Livro> Livros { get; set; }
 
-        public DbSet<Marcacao> Marcacoes { get; set; }
+        public DbSet<Leitor> Leitores { get; set; }
 
-        public DbSet<Etapa> Etapas { get; set; }
-
-        public DbSet<ProcessoEtapa> ProcessosEtapas { get; set; }
+        public DbSet<Emprestimo> Emprestimos { get; set; }
 
         public DbSet<Usuario> Usuarios { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Configuração do relacionamento muitos-para-muitos (N:N)
-            // entre Processo e Marcacao, criando a tabela de junção "processos_marcacoes"
-            modelBuilder.Entity<Processo>()
-                .HasMany(p => p.Marcacoes)
-                .WithMany(m => m.Processos)
-                .UsingEntity<Dictionary<string, object>>(
-                    "ProcessoMarcacao",
-                    f => f.HasOne<Marcacao>().WithMany().HasForeignKey("marcacao_id"),
-                    f => f.HasOne<Processo>().WithMany().HasForeignKey("processo_id"),
-                    f => f.ToTable("processos_marcacoes")
-                );
+            // Um autor tem vários livros. Se o autor for apagado, o livro fica sem autor (SET NULL)
+            modelBuilder.Entity<Livro>()
+                .HasOne(l => l.Autor)
+                .WithMany(a => a.Livros)
+                .HasForeignKey(l => l.AutorId)
+                .OnDelete(DeleteBehavior.SetNull);
 
-            
-            modelBuilder.Entity<ProcessoEtapa>(e => 
+            // Um empréstimo liga um leitor a um livro.
+            // RESTRICT: o banco não deixa apagar leitor ou livro que tenha empréstimo
+            modelBuilder.Entity<Emprestimo>(e =>
             {
-                e.HasKey(x => new { x.ProcessoId, x.EtapaId });
+                e.HasOne(x => x.Leitor)
+                    .WithMany(x => x.Emprestimos)
+                    .HasForeignKey(x => x.LeitorId)
+                    .OnDelete(DeleteBehavior.Restrict);
 
-                e.HasOne(x => x.Processo)
-                    .WithMany(x => x.ProcessosEtapas)
-                    .HasForeignKey(x => x.ProcessoId)
-                    .OnDelete(DeleteBehavior.Cascade);
-
-                e.HasOne(x => x.Etapa)
-                    .WithMany(x => x.ProcessosEtapas)
-                    .HasForeignKey(x => x.EtapaId)
-                    .OnDelete(DeleteBehavior.Cascade);
-
-                e.Property(x => x.Ordem)
-                    .IsRequired();
-                
-                e.Property(x => x.Status)
-                    .IsRequired()
-                    .HasMaxLength(30);
-                
-                e.Property(x => x.Observacao)
-                    .HasMaxLength(1000);
-
-                e.ToTable("processo_etapa");
+                e.HasOne(x => x.Livro)
+                    .WithMany(x => x.Emprestimos)
+                    .HasForeignKey(x => x.LivroId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
         }
 

@@ -19,9 +19,10 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseMySql(connecti
 builder.Services.AddAutoMapper(config => config.AddProfile<AppProfile>());
 
 // Registro de Services
-builder.Services.AddScoped<ProcessoService>();
-builder.Services.AddScoped<ClienteService>();
-builder.Services.AddScoped<MarcacaoService>();
+builder.Services.AddScoped<AutorService>();
+builder.Services.AddScoped<LivroService>();
+builder.Services.AddScoped<LeitorService>();
+builder.Services.AddScoped<EmprestimoService>();
 
 // Add services to the container.
 
@@ -62,9 +63,9 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo
     {
-        Title = "Api de Gestão de Processos",
+        Title = "Api da Biblioteca",
         Version = "v1",
-        Description = "Api desenvolvida em ASP.NET Core para Gestão de Processos"
+        Description = "Api desenvolvida em ASP.NET Core para gestão de uma biblioteca"
     });
 });
 
